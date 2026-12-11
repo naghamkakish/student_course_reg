@@ -1,0 +1,57 @@
+@startuml
+title Student Course Registration System - Class Diagram
+skinparam classAttributeIconSize 0
+
+enum ResultCode {
+  SUCCESS
+  INVALID_INPUT
+  DUPLICATE_STUDENT
+  DUPLICATE_COURSE
+  STUDENT_NOT_FOUND
+  COURSE_NOT_FOUND
+  ALREADY_REGISTERED
+  COURSE_FULL
+  --
+  +getMessage() : String
+}
+
+class Student {
+  -studentId : String
+  -name : String
+  --
+  +getStudentId() : String
+  +getName() : String
+}
+
+class Course {
+  -courseCode : String
+  -title : String
+  -capacity : int
+  -enrolledStudents : List<Student>
+  --
+  +getCourseCode() : String
+  +getTitle() : String
+  +getCapacity() : int
+  +getEnrolledCount() : int
+  +getAvailableSeats() : int
+  +isFull() : boolean
+  +isEnrolled(studentId : String) : boolean
+  +enroll(student : Student) : void
+}
+
+class RegistrationSystem {
+  -students : Map<String, Student>
+  -courses : Map<String, Course>
+  --
+  +addStudent(studentId : String, name : String) : ResultCode
+  +addCourse(courseCode : String, title : String, capacity : int) : ResultCode
+  +getAvailableCourses() : List<Course>
+  +registerStudent(studentId : String, courseCode : String) : ResultCode
+  +getStudentCourses(studentId : String) : Optional<List<Course>>
+}
+
+RegistrationSystem "1" *-- "0..*" Student : manages >
+RegistrationSystem "1" *-- "0..*" Course : manages >
+Course "0..*" --> "0..*" Student : enrolled students
+RegistrationSystem ..> ResultCode : returns
+@enduml
