@@ -53,7 +53,9 @@ public class RegistrationSystem {
         }
         courses.put(code, new Course(code, title.trim(), capacity));
         return ResultCode.SUCCESS;
-        /**
+    }
+
+    /**
      * Registers a student in a course (FR4). Checks run in this order:
      * input, student exists, course exists, not already registered, not full.
      *
@@ -61,7 +63,6 @@ public class RegistrationSystem {
      * @param courseCode the course code
      * @return the result of the first failing check, or SUCCESS
      */
-
     public ResultCode registerStudent(final String studentId, final String courseCode) {
         if (isBlank(studentId) || isBlank(courseCode)) {
             return ResultCode.INVALID_INPUT;
@@ -82,8 +83,8 @@ public class RegistrationSystem {
         }
         course.enroll(student);
         return ResultCode.SUCCESS;
-    
     }
+
     /**
      * Returns the courses that still have at least one free seat (FR3).
      *
@@ -122,6 +123,7 @@ public class RegistrationSystem {
         }
         return Optional.of(Collections.unmodifiableList(result));
     }
+
     private static boolean isBlank(final String value) {
         return value == null || value.trim().isEmpty();
     }
