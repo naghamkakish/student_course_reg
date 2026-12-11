@@ -3,7 +3,7 @@
 A small command-line application (Java 17) for managing students, courses and course registrations.
 Built for the Software Development Tools project, Part 4.
 
-**Team:** Nagham Kakish, Mahmoud Elsouqi, Emad Almajali (add the other members here)
+**Team:** Nagham Kakish, Mahmoud Elsouqi, Emad Almajali 
 
 ## Features
 
