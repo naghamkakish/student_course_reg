@@ -53,6 +53,36 @@ public class RegistrationSystem {
         }
         courses.put(code, new Course(code, title.trim(), capacity));
         return ResultCode.SUCCESS;
+        /**
+     * Registers a student in a course (FR4). Checks run in this order:
+     * input, student exists, course exists, not already registered, not full.
+     *
+     * @param studentId the student's ID
+     * @param courseCode the course code
+     * @return the result of the first failing check, or SUCCESS
+     */
+
+    public ResultCode registerStudent(final String studentId, final String courseCode) {
+        if (isBlank(studentId) || isBlank(courseCode)) {
+            return ResultCode.INVALID_INPUT;
+        }
+        final Student student = students.get(studentId.trim());
+        if (student == null) {
+            return ResultCode.STUDENT_NOT_FOUND;
+        }
+        final Course course = courses.get(courseCode.trim());
+        if (course == null) {
+            return ResultCode.COURSE_NOT_FOUND;
+        }
+        if (course.isEnrolled(student.getStudentId())) {
+            return ResultCode.ALREADY_REGISTERED;
+        }
+        if (course.isFull()) {
+            return ResultCode.COURSE_FULL;
+        }
+        course.enroll(student);
+        return ResultCode.SUCCESS;
+    
     }
 
     private static boolean isBlank(final String value) {
