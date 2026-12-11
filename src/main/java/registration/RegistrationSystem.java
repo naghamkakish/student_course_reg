@@ -84,7 +84,44 @@ public class RegistrationSystem {
         return ResultCode.SUCCESS;
     
     }
+    /**
+     * Returns the courses that still have at least one free seat (FR3).
+     *
+     * @return an unmodifiable list of available courses; empty if none
+     */
+    public List<Course> getAvailableCourses() {
+        final List<Course> available = new ArrayList<>();
+        for (Course course : courses.values()) {
+            if (!course.isFull()) {
+                available.add(course);
+            }
+        }
+        return Collections.unmodifiableList(available);
+    }
 
+    /**
+     * Returns the courses a student is registered in (FR5).
+     *
+     * @param studentId the student's ID
+     * @return an empty Optional if the student does not exist; otherwise the
+     *         list of courses, which is empty if the student has none
+     */
+    public Optional<List<Course>> getStudentCourses(final String studentId) {
+        if (isBlank(studentId)) {
+            return Optional.empty();
+        }
+        final String id = studentId.trim();
+        if (!students.containsKey(id)) {
+            return Optional.empty();
+        }
+        final List<Course> result = new ArrayList<>();
+        for (Course course : courses.values()) {
+            if (course.isEnrolled(id)) {
+                result.add(course);
+            }
+        }
+        return Optional.of(Collections.unmodifiableList(result));
+    }
     private static boolean isBlank(final String value) {
         return value == null || value.trim().isEmpty();
     }
